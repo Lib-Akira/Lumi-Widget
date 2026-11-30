@@ -7,7 +7,6 @@
  * ==============================================================================
  */
 (function() {
-  // Prevent duplicate initialization
   if (window.__LUMI_CHAT_WIDGET_INITIALIZED__) {
     console.log('Lumi Chat Widget is already initialized.');
     if (window.LumiWidget && window.LumiWidget.open) {
@@ -17,11 +16,6 @@
   }
   window.__LUMI_CHAT_WIDGET_INITIALIZED__ = true;
 
-  // 1. Tailwind styles (pre-compiled + SCOPED to #lumi-widget-root) & Google Fonts
-  // NOTE: do NOT load https://cdn.tailwindcss.com here. The Play CDN injects a global reset (preflight)
-  // and global utility classes (spacing, display, visibility, ...) that override Bootstrap on the host
-  // page and shift its layout. Every rule below only matches inside #lumi-widget-root.
-  // After adding/changing Tailwind classes in this file, regenerate the CSS: node rebuild-lumi-css.js lumi-widget.js
   if (!document.getElementById('lumi-tailwind-scoped')) {
     const twStyle = document.createElement('style');
     twStyle.id = 'lumi-tailwind-scoped';
@@ -37,7 +31,6 @@
     document.head.appendChild(fontLink);
   }
 
-  // Inject Styles for Typography, Layout & Smooth Animations
   const styleEl = document.createElement('style');
   styleEl.id = 'lumi-custom-styles';
   styleEl.textContent = `
@@ -109,7 +102,6 @@
   `;
   document.head.appendChild(styleEl);
 
-  // SVG Mascot Helper
   const getLumiMascotSvg = (size = 36, mood = 'happy') => {
     const base = `
       <circle cx="30" cy="32" r="14" fill="#FFFFFF" />
@@ -138,7 +130,7 @@
       <circle cx="50" cy="17" r="1.2" fill="#F59E0B" />
       <circle cx="59" cy="25" r="1" fill="#F59E0B" />
     `;
- 
+
     const moods = {
       happy: `
         <ellipse cx="40" cy="51" rx="3.5" ry="4" fill="#0B192C" />
@@ -203,9 +195,9 @@
         <text x="80" y="22" font-family="Arial" font-size="11" font-weight="bold" fill="#FBBF24">!</text>
       `
     };
- 
+
     const face = moods[mood] || moods.happy;
- 
+
     return `
     <svg width="${size}" height="${size}" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-xs">
       ${base}
@@ -214,7 +206,7 @@
   `;
   };
 
-  // Knowledge Base FAQs (SLC Library Data)
+  // Card Jaaaaaa
   const FAQS = [
     {
       id: 1,
@@ -380,18 +372,18 @@
     },
   ];
 
-  // Create Container
+
   const container = document.createElement('div');
   container.id = 'lumi-widget-root';
   document.body.appendChild(container);
 
-  // State
+
   let currentLang = 'th';
   let isWidgetOpen = false;
   let isFaqOpen = false;
   let currentView = 'chat'; // 'chat' | 'resources' | 'librarian' | 'guide'
 
-  // Render HTML Structure
+
   container.innerHTML = `
     <!-- Periodic prompt shown while the chat window is closed -->
     <button
@@ -404,7 +396,7 @@
     </button>
 
     <!-- Floating Trigger Bubble Button -->
-    <button 
+    <button
       id="lumi-floating-trigger"
       class="p-3.5 rounded-full bg-blue-900 hover:bg-blue-800 text-white shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300 ring-4 ring-blue-900/20 border-2 border-white flex items-center gap-3 cursor-pointer select-none"
       title="ถามน้องลูมิ (Lumi Library AI)"
@@ -420,20 +412,20 @@
     </button>
 
     <!-- Main Widget Window (Balanced Proportion) -->
-    <div 
+    <div
       id="lumi-main-window"
       class="hidden w-[94vw] sm:w-[480px] md:w-[680px] lg:w-[740px] h-[86vh] max-h-[740px] bg-white text-slate-800 shadow-2xl border border-slate-200 ring-4 ring-blue-900/10 rounded-3xl overflow-hidden flex flex-row transition-all duration-300 select-text"
     >
       <!-- 1. LEFT ICON SIDEBAR (Symmetrical, Single Purpose: Navigation & Actions) -->
       <aside class="w-14 sm:w-16 bg-slate-900 border-r border-slate-800 flex flex-col items-center py-4 justify-between select-none z-20 flex-shrink-0">
         <div class="flex flex-col items-center gap-3 w-full">
-        
+
 
           <div class="w-7 h-px bg-slate-800 my-1"></div>
 
           <!-- Navigation Icons Stack (Clean, equal dimensions) -->
           <!-- 1. Chat Tab -->
-          <button 
+          <button
             id="lumi-tab-chat-btn"
             class="w-10 h-10 rounded-xl flex items-center justify-center bg-blue-900 text-white shadow-md ring-2 ring-blue-400/40 cursor-pointer transition-all"
             title="กล่องแชท / Chat"
@@ -442,7 +434,7 @@
           </button>
 
           <!-- 2. FAQs Drawer Toggle -->
-          <button 
+          <button
             id="lumi-tab-faq-btn"
             class="relative w-10 h-10 rounded-xl flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition-all cursor-pointer"
             title="คำถามที่พบบ่อย (FAQs)"
@@ -452,7 +444,7 @@
           </button>
 
           <!-- 3. Resources Tab -->
-          <button 
+          <button
             id="lumi-tab-resources-btn"
             class="w-10 h-10 rounded-xl flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition-all cursor-pointer"
             title="ทรัพยากรห้องสมุด / Resources"
@@ -461,7 +453,7 @@
           </button>
 
           <!-- 4. Ask a Librarian Tab -->
-          <button 
+          <button
             id="lumi-tab-librarian-btn"
             class="w-10 h-10 rounded-xl flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition-all cursor-pointer"
             title="ติดต่อบรรณารักษ์ / Ask a Librarian"
@@ -470,7 +462,7 @@
           </button>
 
           <!-- 5. Guide & Rules Tab -->
-          <button 
+          <button
             id="lumi-tab-guide-btn"
             class="w-10 h-10 rounded-xl flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition-all cursor-pointer"
             title="ระเบียบและเวลาทำการ / Guide"
@@ -480,7 +472,7 @@
         </div>
 
         <!-- Reset / Clear Button (Bottom aligned) -->
-        <button 
+        <button
           id="lumi-reset-btn"
           class="w-10 h-10 rounded-xl flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
           title="ล้างบทสนทนา / Clear Chat"
@@ -633,14 +625,14 @@
           <div class="p-3 sm:p-4 bg-white border-t border-slate-100 flex flex-col gap-1.5 flex-shrink-0">
             <div class="max-w-2xl mx-auto w-full">
               <form id="lumi-input-form" class="flex items-center gap-2 bg-slate-100/90 rounded-2xl px-3.5 py-1.5 border border-slate-200 focus-within:border-blue-900 focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-900/10 transition-all">
-                <input 
-                  type="text" 
+                <input
+                  type="text"
                   id="lumi-chat-input"
                   placeholder="พิมพ์ข้อความเพื่อสอบถามน้องลูมิ..."
                   class="flex-1 bg-transparent text-xs sm:text-sm text-slate-800 placeholder-slate-400 py-1.5 focus:outline-none"
                   autocomplete="off"
                 />
-            <button 
+            <button
                 type="submit"
                 class="w-9 h-9 rounded-xl bg-blue-900 hover:bg-blue-800 text-white shadow-xs transition-all flex items-center justify-center cursor-pointer shrink-0"
                 title="ส่งข้อความ / Send"
@@ -679,8 +671,8 @@
             <!-- Search Bar -->
             <div class="relative">
               <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-              <input 
-                type="text" 
+              <input
+                type="text"
                 id="lumi-faq-search-input"
                 placeholder="ค้นหาคำถาม เช่น ยืมหนังสือ, จองห้องประชุม, วิทยานิพนธ์, ฐานข้อมูล..."
                 class="w-full pl-10 pr-4 py-2.5 bg-white text-xs sm:text-sm text-slate-800 placeholder-slate-400 rounded-2xl border border-slate-200 focus:outline-none focus:border-blue-900 focus:ring-2 focus:ring-blue-900/10 shadow-2xs"
@@ -741,7 +733,7 @@
     </div>
   `;
 
-  // UI Element References
+
   const floatingBtn = document.getElementById('lumi-floating-trigger');
   const promptBubble = document.getElementById('lumi-prompt-bubble');
   const promptText = document.getElementById('lumi-prompt-text');
@@ -814,7 +806,7 @@
     hidePromptBubble();
   }
 
-  // Toggle Window
+
   function openWidget() {
     isWidgetOpen = true;
     stopPromptCycle();
@@ -835,7 +827,7 @@
     else openWidget();
   }
 
-  // Main View Switcher
+
   function switchView(view) {
     currentView = view;
     chatView.classList.toggle('hidden', view !== 'chat');
@@ -860,7 +852,7 @@
     if (view === 'guide') renderGuideContent();
   }
 
-  // Render Resources Tab
+
   function renderResourcesList() {
     const isTh = currentLang === 'th';
     resourcesList.innerHTML = RESOURCES.map(r => `
@@ -879,7 +871,7 @@
     `).join('');
   }
 
-  // Helper to retrieve dynamic admin data from localStorage if configured
+
   function getDynamicAdminData() {
     try {
       const raw = localStorage.getItem('lumi_library_admin_data');
@@ -888,7 +880,7 @@
     return null;
   }
 
-  // Render Ask a Librarian Tab
+
   function renderLibrarianContent() {
     const isTh = currentLang === 'th';
     const dyn = getDynamicAdminData();
@@ -934,7 +926,7 @@
     `;
   }
 
-  // Render Guide Tab
+
   function renderGuideContent() {
     const isTh = currentLang === 'th';
     const dyn = getDynamicAdminData();
@@ -988,12 +980,12 @@
     `;
   }
 
-  // Language Change Handler (ONLY 1 Switcher in Header)
+
   function setLanguage(lang) {
     currentLang = lang;
     const isTh = currentLang === 'th';
 
-    // Segmented button active state
+
     const segEn = document.getElementById('lumi-seg-en');
     const segTh = document.getElementById('lumi-seg-th');
     if (isTh) {
@@ -1007,7 +999,7 @@
     document.getElementById('lumi-header-title').innerText = isTh ? 'Lumi (ลูมิ)' : 'Lumi Library AI';
     document.getElementById('lumi-header-status').innerText = isTh ? 'ห้องสมุดวิทยาลัยเซนต์หลุยส์ • Saint Louis College' : 'Saint Louis College Library • Central Portal';
 
-    document.getElementById('lumi-hero-title').innerText = isTh 
+    document.getElementById('lumi-hero-title').innerText = isTh
       ? 'สวัสดีครับ! น้องลูมิ ผู้ช่วย AI ห้องสมุดวิทยาลัยเซนต์หลุยส์'
       : 'Hello! I am Lumi, Saint Louis College Library AI Assistant';
     document.getElementById('lumi-hero-sub').innerText = isTh
@@ -1016,7 +1008,7 @@
 
     document.getElementById('lumi-quick-label').innerText = isTh ? '⚡ บริการยอดนิยม (Quick Access)' : '⚡ Quick Access';
     document.getElementById('lumi-view-all-label').innerText = isTh ? 'ดูคำถามที่พบบ่อยทั้งหมด' : 'View All FAQs';
-    
+
     const faqViewTitle = document.getElementById('lumi-faq-view-title');
     if (faqViewTitle) {
       faqViewTitle.firstElementChild.innerText = isTh ? 'คำถามที่พบบ่อย (FAQs)' : 'Frequently Asked Questions';
@@ -1059,16 +1051,16 @@
     if (currentView === 'guide') renderGuideContent();
   }
 
-  // Render FAQ list in Dedicated Symmetrical View
+
   function renderFaqList() {
     const search = (faqSearchInput ? faqSearchInput.value : '').toLowerCase().trim();
     const isTh = currentLang === 'th';
 
     if (!faqCategoriesContainer || !faqItemsList) return;
 
-    // Render category filter pills
+
     faqCategoriesContainer.innerHTML = FAQ_CATEGORIES.map(cat => `
-      <button 
+      <button
         onclick="window.LumiWidget.setFaqCategory('${cat.id}')"
         class="px-3 py-1.5 rounded-full whitespace-nowrap transition-all cursor-pointer ${
           selectedFaqCategory === cat.id
@@ -1080,14 +1072,14 @@
       </button>
     `).join('');
 
-    // Filter FAQs by search and category
+
     const filtered = FAQS.filter(f => {
       const qText = isTh ? f.qTh : f.qEn;
       const catText = isTh ? f.catTh : f.catEn;
       const aText = isTh ? f.aTh : f.aEn;
 
-      const matchesSearch = !search || 
-        qText.toLowerCase().includes(search) || 
+      const matchesSearch = !search ||
+        qText.toLowerCase().includes(search) ||
         catText.toLowerCase().includes(search) ||
         aText.toLowerCase().includes(search);
 
@@ -1107,13 +1099,13 @@
       return matchesSearch && matchesCat;
     });
 
-    // Update count badge
+
     const badge = document.getElementById('lumi-faq-count-badge');
     if (badge) {
       badge.innerText = `${filtered.length} ${isTh ? 'คำถาม' : 'items'}`;
     }
 
-    // Empty state
+
     if (filtered.length === 0) {
       faqItemsList.innerHTML = `
         <div class="text-center py-12 bg-white rounded-2xl border border-slate-200 p-6 space-y-2">
@@ -1128,7 +1120,7 @@
       return;
     }
 
-    // FAQ Cards
+
     faqItemsList.innerHTML = filtered.map(f => `
       <div class="p-4 bg-white rounded-2xl border border-slate-200/90 shadow-2xs hover:border-blue-300 hover:shadow-xs transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 group">
         <div class="space-y-1 flex-1 min-w-0">
@@ -1139,7 +1131,7 @@
             ${isTh ? f.qTh : f.qEn}
           </h4>
         </div>
-        <button 
+        <button
           onclick="window.LumiWidget.askFaq(${f.id})"
           class="self-start sm:self-center px-3.5 py-2 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-xs font-semibold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer flex-shrink-0"
         >
@@ -1150,7 +1142,7 @@
     `).join('');
   }
 
-  // Send Message Logic
+
   function sendMessage(text) {
     if (!text || !text.trim()) return;
     openWidget();
@@ -1165,8 +1157,7 @@
     }, 550);
   }
 
-  // Ask a specific FAQ directly — uses the FAQ's own pre-written answer,
-  // bypassing generateBotResponse's keyword matching entirely.
+
   function askFaqDirectly(faqId) {
     const faq = FAQS.find(f => f.id === faqId);
     if (!faq) return;
@@ -1210,10 +1201,10 @@
 
     const bubble = document.createElement('div');
     bubble.className = 'flex gap-2.5 items-start flex-row lumi-bubble-enter';
-    
+
     let linksHtml = '';
     if (content.links && content.links.length > 0) {
-      linksHtml = '<div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap gap-2">' + 
+      linksHtml = '<div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap gap-2">' +
         content.links.map(l => `
           <a href="${l.url}" target="_blank" rel="noreferrer" class="lumi-link-btn">
             <span>${currentLang === 'th' ? l.titleTh : l.titleEn}</span>
@@ -1251,7 +1242,7 @@
     messagesBox.scrollTop = messagesBox.scrollHeight;
   }
 
-  // Response Generator with High-Precision SLC Library Data
+
   function generateBotResponse(query) {
     const q = query.toLowerCase();
     const isTh = currentLang === 'th';
@@ -1403,7 +1394,7 @@
         ]
       };
     }
-    
+
     // 13. บรรณานุกรมและการอ้างอิง (Citation & References)
     if (q.includes('อ้างอิง') || q.includes('การเขียนอ้างอิง') || q.includes('บรรณานุกรม') || q.includes('APA') || q.includes('APA 7th Edition') || q.includes('APA 7th') || q.includes('การอ้างอิง APA') || q.includes('Citation')  || q.includes('References')) {
       return {
@@ -1467,7 +1458,7 @@
           ]
       };
     }
-    
+
     // 18. สมัครสมาชิกรายปี
     if (q.includes('สมัครสมาชิก') || q.includes('สมาชิกรายปี') || q.includes('ศิษย์เก่า')  || q.includes('รายปี') || q.includes('สมัครสมาชิกห้องสมุด') || q.includes('Alumni') || q.includes('บุคคลภายนอก') || q.includes('บุคคลทั่วไป')) {
       return {
@@ -1493,7 +1484,7 @@
     return str.replace(/'/g, "\\'").replace(/"/g, '&quot;');
   }
 
-  // Event Listeners Binding
+
   floatingBtn.addEventListener('click', openWidget);
   promptBubble.addEventListener('click', openWidget);
   document.getElementById('lumi-close-btn').addEventListener('click', closeWidget);
@@ -1506,8 +1497,8 @@
   if (faqBackBtn) faqBackBtn.addEventListener('click', () => switchView('chat'));
   const heroFaqsLink = document.getElementById('lumi-hero-faqs-link');
   if (heroFaqsLink) heroFaqsLink.addEventListener('click', () => switchView('faq'));
-  
-  // Single Language Switcher (Header Segmented Control)
+
+
   document.getElementById('lumi-seg-th').addEventListener('click', () => setLanguage('th'));
   document.getElementById('lumi-seg-en').addEventListener('click', () => setLanguage('en'));
 
@@ -1530,7 +1521,7 @@
     }
   });
 
-  // Global API Exposure
+
   window.LumiWidget = {
     open: openWidget,
     close: closeWidget,
@@ -1564,7 +1555,7 @@
     }
   };
 
-  // Initial State Setup
+
   renderFaqList();
 
   console.log('🐑 Lumi Library AI Chat Widget loaded successfully! (SLC Library Edition)');

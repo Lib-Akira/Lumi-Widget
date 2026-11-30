@@ -7,7 +7,7 @@
     "rebuild:public": "node rebuild-lumi-css.cjs ../../public/lumi-widget.js"
   },
   "dependencies": {
-    "postcss": "8.5.6",
+    "postcss": "8.5.34",
     "tailwindcss": "3.4.17"
   }
 }
