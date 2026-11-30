@@ -1,0 +1,13 @@
+{
+  "name": "lumi-css-builder",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "rebuild": "node rebuild-lumi-css.cjs ../../lumi-widget.js",
+    "rebuild:public": "node rebuild-lumi-css.cjs ../../public/lumi-widget.js"
+  },
+  "dependencies": {
+    "postcss": "8.5.6",
+    "tailwindcss": "3.4.17"
+  }
+}
