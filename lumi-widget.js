@@ -16,11 +16,11 @@
   }
   window.__LUMI_CHAT_WIDGET_INITIALIZED__ = true;
 
-  if (!document.getElementById('lumi-tailwind-cdn')) {
-    const twScript = document.createElement('script');
-    twScript.id = 'lumi-tailwind-cdn';
-    twScript.src = 'https://cdn.tailwindcss.com';
-    document.head.appendChild(twScript);
+  if (!document.getElementById('lumi-tailwind-scoped')) {
+    const twStyle = document.createElement('style');
+    twStyle.id = 'lumi-tailwind-scoped';
+    twStyle.textContent = /*LUMI-TW-START*/"#lumi-widget-root,#lumi-widget-root *,#lumi-widget-root ::before,#lumi-widget-root ::after{--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x:;--tw-pan-y:;--tw-pinch-zoom:;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position:;--tw-gradient-via-position:;--tw-gradient-to-position:;--tw-ordinal:;--tw-slashed-zero:;--tw-numeric-figure:;--tw-numeric-spacing:;--tw-numeric-fraction:;--tw-ring-inset:;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / 0.5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur:;--tw-brightness:;--tw-contrast:;--tw-grayscale:;--tw-hue-rotate:;--tw-invert:;--tw-saturate:;--tw-sepia:;--tw-drop-shadow:;--tw-backdrop-blur:;--tw-backdrop-brightness:;--tw-backdrop-contrast:;--tw-backdrop-grayscale:;--tw-backdrop-hue-rotate:;--tw-backdrop-invert:;--tw-backdrop-opacity:;--tw-backdrop-saturate:;--tw-backdrop-sepia:;--tw-contain-size:;--tw-contain-layout:;--tw-contain-paint:;--tw-contain-style:;}#lumi-widget-root ::backdrop{--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x:;--tw-pan-y:;--tw-pinch-zoom:;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position:;--tw-gradient-via-position:;--tw-gradient-to-position:;--tw-ordinal:;--tw-slashed-zero:;--tw-numeric-figure:;--tw-numeric-spacing:;--tw-numeric-fraction:;--tw-ring-inset:;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / 0.5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur:;--tw-brightness:;--tw-contrast:;--tw-grayscale:;--tw-hue-rotate:;--tw-invert:;--tw-saturate:;--tw-sepia:;--tw-drop-shadow:;--tw-backdrop-blur:;--tw-backdrop-brightness:;--tw-backdrop-contrast:;--tw-backdrop-grayscale:;--tw-backdrop-hue-rotate:;--tw-backdrop-invert:;--tw-backdrop-opacity:;--tw-backdrop-saturate:;--tw-backdrop-sepia:;--tw-contain-size:;--tw-contain-layout:;--tw-contain-paint:;--tw-contain-style:;}#lumi-widget-root,#lumi-widget-root *,#lumi-widget-root ::before,#lumi-widget-root ::after{box-sizing: border-box;border-width: 0;border-style: solid;border-color: #e5e7eb;}#lumi-widget-root ::before,#lumi-widget-root ::after{--tw-content: '';}#lumi-widget-root{line-height: 1.5;-webkit-text-size-adjust: 100%;-moz-tab-size: 4;tab-size: 4;font-family: ui-sans-serif,system-ui,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Segoe UI Symbol\",\"Noto Color Emoji\";font-feature-settings: normal;font-variation-settings: normal;-webkit-tap-highlight-color: transparent;}#lumi-widget-root{margin: 0;line-height: inherit;}#lumi-widget-root hr{height: 0;color: inherit;border-top-width: 1px;}#lumi-widget-root abbr:where([title]){text-decoration: underline dotted;}#lumi-widget-root h1,#lumi-widget-root h2,#lumi-widget-root h3,#lumi-widget-root h4,#lumi-widget-root h5,#lumi-widget-root h6{font-size: inherit;font-weight: inherit;}#lumi-widget-root a{color: inherit;text-decoration: inherit;}#lumi-widget-root b,#lumi-widget-root strong{font-weight: bolder;}#lumi-widget-root code,#lumi-widget-root kbd,#lumi-widget-root samp,#lumi-widget-root pre{font-family: ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,\"Liberation Mono\",\"Courier New\",monospace;font-feature-settings: normal;font-variation-settings: normal;font-size: 1em;}#lumi-widget-root small{font-size: 80%;}#lumi-widget-root sub,#lumi-widget-root sup{font-size: 75%;line-height: 0;position: relative;vertical-align: baseline;}#lumi-widget-root sub{bottom: -0.25em;}#lumi-widget-root sup{top: -0.5em;}#lumi-widget-root table{text-indent: 0;border-color: inherit;border-collapse: collapse;}#lumi-widget-root button,#lumi-widget-root input,#lumi-widget-root optgroup,#lumi-widget-root select,#lumi-widget-root textarea{font-family: inherit;font-feature-settings: inherit;font-variation-settings: inherit;font-size: 100%;font-weight: inherit;line-height: inherit;letter-spacing: inherit;color: inherit;margin: 0;padding: 0;}#lumi-widget-root button,#lumi-widget-root select{text-transform: none;}#lumi-widget-root button,#lumi-widget-root input:where([type='button']),#lumi-widget-root input:where([type='reset']),#lumi-widget-root input:where([type='submit']){-webkit-appearance: button;background-color: transparent;background-image: none;}#lumi-widget-root :-moz-focusring{outline: auto;}#lumi-widget-root :-moz-ui-invalid{box-shadow: none;}#lumi-widget-root progress{vertical-align: baseline;}#lumi-widget-root ::-webkit-inner-spin-button,#lumi-widget-root ::-webkit-outer-spin-button{height: auto;}#lumi-widget-root [type='search']{-webkit-appearance: textfield;outline-offset: -2px;}#lumi-widget-root ::-webkit-search-decoration{-webkit-appearance: none;}#lumi-widget-root ::-webkit-file-upload-button{-webkit-appearance: button;font: inherit;}#lumi-widget-root summary{display: list-item;}#lumi-widget-root blockquote,#lumi-widget-root dl,#lumi-widget-root dd,#lumi-widget-root h1,#lumi-widget-root h2,#lumi-widget-root h3,#lumi-widget-root h4,#lumi-widget-root h5,#lumi-widget-root h6,#lumi-widget-root hr,#lumi-widget-root figure,#lumi-widget-root p,#lumi-widget-root pre{margin: 0;}#lumi-widget-root fieldset{margin: 0;padding: 0;}#lumi-widget-root legend{padding: 0;}#lumi-widget-root ol,#lumi-widget-root ul,#lumi-widget-root menu{list-style: none;margin: 0;padding: 0;}#lumi-widget-root dialog{padding: 0;}#lumi-widget-root textarea{resize: vertical;}#lumi-widget-root input::placeholder,#lumi-widget-root textarea::placeholder{opacity: 1;color: #9ca3af;}#lumi-widget-root button,#lumi-widget-root [role=\"button\"]{cursor: pointer;}#lumi-widget-root :disabled{cursor: default;}#lumi-widget-root img,#lumi-widget-root svg,#lumi-widget-root video,#lumi-widget-root canvas,#lumi-widget-root audio,#lumi-widget-root iframe,#lumi-widget-root embed,#lumi-widget-root object{display: block;vertical-align: middle;}#lumi-widget-root img,#lumi-widget-root video{max-width: 100%;height: auto;}#lumi-widget-root [hidden]:where(:not([hidden=\"until-found\"])){display: none;}#lumi-widget-root .fixed{position: fixed}#lumi-widget-root .absolute{position: absolute}#lumi-widget-root .relative{position: relative}#lumi-widget-root .-right-0\\.5{right: -0.125rem}#lumi-widget-root .-top-0\\.5{top: -0.125rem}#lumi-widget-root .bottom-0{bottom: 0px}#lumi-widget-root .bottom-full{bottom: 100%}#lumi-widget-root .left-3\\.5{left: 0.875rem}#lumi-widget-root .right-0{right: 0px}#lumi-widget-root .top-1\\/2{top: 50%}#lumi-widget-root .z-20{z-index: 20}#lumi-widget-root .mx-auto{margin-left: auto;margin-right: auto}#lumi-widget-root .my-1{margin-top: 0.25rem;margin-bottom: 0.25rem}#lumi-widget-root .mb-2{margin-bottom: 0.5rem}#lumi-widget-root .mb-2\\.5{margin-bottom: 0.625rem}#lumi-widget-root .mb-3{margin-bottom: 0.75rem}#lumi-widget-root .ml-1{margin-left: 0.25rem}#lumi-widget-root .mt-0\\.5{margin-top: 0.125rem}#lumi-widget-root .mt-1{margin-top: 0.25rem}#lumi-widget-root .mt-1\\.5{margin-top: 0.375rem}#lumi-widget-root .mt-2{margin-top: 0.5rem}#lumi-widget-root .mt-3{margin-top: 0.75rem}#lumi-widget-root .mt-3\\.5{margin-top: 0.875rem}#lumi-widget-root .block{display: block}#lumi-widget-root .inline-block{display: inline-block}#lumi-widget-root .flex{display: flex}#lumi-widget-root .grid{display: grid}#lumi-widget-root .hidden{display: none}#lumi-widget-root .h-1\\.5{height: 0.375rem}#lumi-widget-root .h-10{height: 2.5rem}#lumi-widget-root .h-12{height: 3rem}#lumi-widget-root .h-2\\.5{height: 0.625rem}#lumi-widget-root .h-3{height: 0.75rem}#lumi-widget-root .h-3\\.5{height: 0.875rem}#lumi-widget-root .h-4{height: 1rem}#lumi-widget-root .h-5{height: 1.25rem}#lumi-widget-root .h-6{height: 1.5rem}#lumi-widget-root .h-7{height: 1.75rem}#lumi-widget-root .h-8{height: 2rem}#lumi-widget-root .h-9{height: 2.25rem}#lumi-widget-root .h-\\[86vh\\]{height: 86vh}#lumi-widget-root .h-full{height: 100%}#lumi-widget-root .h-px{height: 1px}#lumi-widget-root .max-h-\\[740px\\]{max-height: 740px}#lumi-widget-root .min-h-0{min-height: 0px}#lumi-widget-root .w-1\\.5{width: 0.375rem}#lumi-widget-root .w-10{width: 2.5rem}#lumi-widget-root .w-12{width: 3rem}#lumi-widget-root .w-14{width: 3.5rem}#lumi-widget-root .w-2\\.5{width: 0.625rem}#lumi-widget-root .w-3{width: 0.75rem}#lumi-widget-root .w-3\\.5{width: 0.875rem}#lumi-widget-root .w-4{width: 1rem}#lumi-widget-root .w-5{width: 1.25rem}#lumi-widget-root .w-6{width: 1.5rem}#lumi-widget-root .w-7{width: 1.75rem}#lumi-widget-root .w-8{width: 2rem}#lumi-widget-root .w-9{width: 2.25rem}#lumi-widget-root .w-\\[94vw\\]{width: 94vw}#lumi-widget-root .w-full{width: 100%}#lumi-widget-root .w-max{width: max-content}#lumi-widget-root .min-w-0{min-width: 0px}#lumi-widget-root .max-w-2xl{max-width: 42rem}#lumi-widget-root .max-w-\\[85\\%\\]{max-width: 85%}#lumi-widget-root .max-w-\\[min\\(260px\\2c calc\\(100vw-2rem\\)\\)\\]{max-width: min(260px,calc(100vw - 2rem))}#lumi-widget-root .flex-1{flex: 1 1 0%}#lumi-widget-root .flex-shrink-0{flex-shrink: 0}#lumi-widget-root .shrink-0{flex-shrink: 0}#lumi-widget-root .-translate-y-1\\/2{--tw-translate-y: -50%;transform: translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}#lumi-widget-root .transform{transform: translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes lumiBounce{0%,100%{transform: translateY(-25%);animation-timing-function: cubic-bezier(0.8,0,1,1)}50%{transform: none;animation-timing-function: cubic-bezier(0,0,0.2,1)}}#lumi-widget-root .animate-bounce{animation: bounce 1s infinite}#lumi-widget-root .cursor-pointer{cursor: pointer}#lumi-widget-root .select-none{user-select: none}#lumi-widget-root .select-text{user-select: text}#lumi-widget-root .grid-cols-1{grid-template-columns: repeat(1,minmax(0,1fr))}#lumi-widget-root .flex-row{flex-direction: row}#lumi-widget-root .flex-row-reverse{flex-direction: row-reverse}#lumi-widget-root .flex-col{flex-direction: column}#lumi-widget-root .flex-wrap{flex-wrap: wrap}#lumi-widget-root .items-start{align-items: flex-start}#lumi-widget-root .items-end{align-items: flex-end}#lumi-widget-root .items-center{align-items: center}#lumi-widget-root .justify-center{justify-content: center}#lumi-widget-root .justify-between{justify-content: space-between}#lumi-widget-root .gap-1{gap: 0.25rem}#lumi-widget-root .gap-1\\.5{gap: 0.375rem}#lumi-widget-root .gap-2{gap: 0.5rem}#lumi-widget-root .gap-2\\.5{gap: 0.625rem}#lumi-widget-root .gap-3{gap: 0.75rem}#lumi-widget-root .gap-3\\.5{gap: 0.875rem}#lumi-widget-root :is(.space-y-1>:not([hidden]) ~ :not([hidden])){--tw-space-y-reverse: 0;margin-top: calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.25rem * var(--tw-space-y-reverse))}#lumi-widget-root :is(.space-y-1\\.5>:not([hidden]) ~ :not([hidden])){--tw-space-y-reverse: 0;margin-top: calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.375rem * var(--tw-space-y-reverse))}#lumi-widget-root :is(.space-y-2>:not([hidden]) ~ :not([hidden])){--tw-space-y-reverse: 0;margin-top: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.5rem * var(--tw-space-y-reverse))}#lumi-widget-root :is(.space-y-2\\.5>:not([hidden]) ~ :not([hidden])){--tw-space-y-reverse: 0;margin-top: calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.625rem * var(--tw-space-y-reverse))}#lumi-widget-root :is(.space-y-3>:not([hidden]) ~ :not([hidden])){--tw-space-y-reverse: 0;margin-top: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.75rem * var(--tw-space-y-reverse))}#lumi-widget-root :is(.space-y-3\\.5>:not([hidden]) ~ :not([hidden])){--tw-space-y-reverse: 0;margin-top: calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.875rem * var(--tw-space-y-reverse))}#lumi-widget-root :is(.space-y-4>:not([hidden]) ~ :not([hidden])){--tw-space-y-reverse: 0;margin-top: calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(1rem * var(--tw-space-y-reverse))}#lumi-widget-root .self-start{align-self: flex-start}#lumi-widget-root .overflow-hidden{overflow: hidden}#lumi-widget-root .overflow-x-auto{overflow-x: auto}#lumi-widget-root .overflow-y-auto{overflow-y: auto}#lumi-widget-root .truncate{overflow: hidden;text-overflow: ellipsis;white-space: nowrap}#lumi-widget-root .whitespace-nowrap{white-space: nowrap}#lumi-widget-root .rounded{border-radius: 0.25rem}#lumi-widget-root .rounded-2xl{border-radius: 1rem}#lumi-widget-root .rounded-3xl{border-radius: 1.5rem}#lumi-widget-root .rounded-full{border-radius: 9999px}#lumi-widget-root .rounded-lg{border-radius: 0.5rem}#lumi-widget-root .rounded-md{border-radius: 0.375rem}#lumi-widget-root .rounded-xl{border-radius: 0.75rem}#lumi-widget-root .rounded-bl-none{border-bottom-left-radius: 0px}#lumi-widget-root .rounded-br-md{border-bottom-right-radius: 0.375rem}#lumi-widget-root .rounded-br-none{border-bottom-right-radius: 0px}#lumi-widget-root .rounded-tl-none{border-top-left-radius: 0px}#lumi-widget-root .border{border-width: 1px}#lumi-widget-root .border-2{border-width: 2px}#lumi-widget-root .border-b{border-bottom-width: 1px}#lumi-widget-root .border-l{border-left-width: 1px}#lumi-widget-root .border-r{border-right-width: 1px}#lumi-widget-root .border-t{border-top-width: 1px}#lumi-widget-root .border-blue-100{--tw-border-opacity: 1;border-color: rgb(219 234 254 / var(--tw-border-opacity,1))}#lumi-widget-root .border-blue-200{--tw-border-opacity: 1;border-color: rgb(191 219 254 / var(--tw-border-opacity,1))}#lumi-widget-root .border-blue-700\\/50{border-color: rgb(29 78 216 / 0.5)}#lumi-widget-root .border-blue-800\\/70{border-color: rgb(30 64 175 / 0.7)}#lumi-widget-root .border-blue-900{--tw-border-opacity: 1;border-color: rgb(30 58 138 / var(--tw-border-opacity,1))}#lumi-widget-root .border-slate-100{--tw-border-opacity: 1;border-color: rgb(241 245 249 / var(--tw-border-opacity,1))}#lumi-widget-root .border-slate-200{--tw-border-opacity: 1;border-color: rgb(226 232 240 / var(--tw-border-opacity,1))}#lumi-widget-root .border-slate-200\\/90{border-color: rgb(226 232 240 / 0.9)}#lumi-widget-root .border-slate-800{--tw-border-opacity: 1;border-color: rgb(30 41 59 / var(--tw-border-opacity,1))}#lumi-widget-root .border-white{--tw-border-opacity: 1;border-color: rgb(255 255 255 / var(--tw-border-opacity,1))}#lumi-widget-root .bg-\\[\\#D9822B\\]{--tw-bg-opacity: 1;background-color: rgb(217 130 43 / var(--tw-bg-opacity,1))}#lumi-widget-root .bg-blue-100{--tw-bg-opacity: 1;background-color: rgb(219 234 254 / var(--tw-bg-opacity,1))}#lumi-widget-root .bg-blue-400{--tw-bg-opacity: 1;background-color: rgb(96 165 250 / var(--tw-bg-opacity,1))}#lumi-widget-root .bg-blue-50{--tw-bg-opacity: 1;background-color: rgb(239 246 255 / var(--tw-bg-opacity,1))}#lumi-widget-root .bg-blue-50\\/70{background-color: rgb(239 246 255 / 0.7)}#lumi-widget-root .bg-blue-700{--tw-bg-opacity: 1;background-color: rgb(29 78 216 / var(--tw-bg-opacity,1))}#lumi-widget-root .bg-blue-800{--tw-bg-opacity: 1;background-color: rgb(30 64 175 / var(--tw-bg-opacity,1))}#lumi-widget-root .bg-blue-900{--tw-bg-opacity: 1;background-color: rgb(30 58 138 / var(--tw-bg-opacity,1))}#lumi-widget-root .bg-blue-950\\/40{background-color: rgb(23 37 84 / 0.4)}#lumi-widget-root .bg-emerald-400{--tw-bg-opacity: 1;background-color: rgb(52 211 153 / var(--tw-bg-opacity,1))}#lumi-widget-root .bg-slate-100\\/90{background-color: rgb(241 245 249 / 0.9)}#lumi-widget-root .bg-slate-200\\/80{background-color: rgb(226 232 240 / 0.8)}#lumi-widget-root .bg-slate-50{--tw-bg-opacity: 1;background-color: rgb(248 250 252 / var(--tw-bg-opacity,1))}#lumi-widget-root .bg-slate-50\\/80{background-color: rgb(248 250 252 / 0.8)}#lumi-widget-root .bg-slate-800{--tw-bg-opacity: 1;background-color: rgb(30 41 59 / var(--tw-bg-opacity,1))}#lumi-widget-root .bg-slate-900{--tw-bg-opacity: 1;background-color: rgb(15 23 42 / var(--tw-bg-opacity,1))}#lumi-widget-root .bg-transparent{background-color: transparent}#lumi-widget-root .bg-white{--tw-bg-opacity: 1;background-color: rgb(255 255 255 / var(--tw-bg-opacity,1))}#lumi-widget-root .p-0\\.5{padding: 0.125rem}#lumi-widget-root .p-1{padding: 0.25rem}#lumi-widget-root .p-3{padding: 0.75rem}#lumi-widget-root .p-3\\.5{padding: 0.875rem}#lumi-widget-root .p-4{padding: 1rem}#lumi-widget-root .p-5{padding: 1.25rem}#lumi-widget-root .p-6{padding: 1.5rem}#lumi-widget-root .px-1{padding-left: 0.25rem;padding-right: 0.25rem}#lumi-widget-root .px-2{padding-left: 0.5rem;padding-right: 0.5rem}#lumi-widget-root .px-2\\.5{padding-left: 0.625rem;padding-right: 0.625rem}#lumi-widget-root .px-3{padding-left: 0.75rem;padding-right: 0.75rem}#lumi-widget-root .px-3\\.5{padding-left: 0.875rem;padding-right: 0.875rem}#lumi-widget-root .px-4{padding-left: 1rem;padding-right: 1rem}#lumi-widget-root .py-0\\.5{padding-top: 0.125rem;padding-bottom: 0.125rem}#lumi-widget-root .py-1{padding-top: 0.25rem;padding-bottom: 0.25rem}#lumi-widget-root .py-1\\.5{padding-top: 0.375rem;padding-bottom: 0.375rem}#lumi-widget-root .py-12{padding-top: 3rem;padding-bottom: 3rem}#lumi-widget-root .py-2{padding-top: 0.5rem;padding-bottom: 0.5rem}#lumi-widget-root .py-2\\.5{padding-top: 0.625rem;padding-bottom: 0.625rem}#lumi-widget-root .py-3{padding-top: 0.75rem;padding-bottom: 0.75rem}#lumi-widget-root .py-3\\.5{padding-top: 0.875rem;padding-bottom: 0.875rem}#lumi-widget-root .py-4{padding-top: 1rem;padding-bottom: 1rem}#lumi-widget-root .pb-1{padding-bottom: 0.25rem}#lumi-widget-root .pb-3{padding-bottom: 0.75rem}#lumi-widget-root .pl-1{padding-left: 0.25rem}#lumi-widget-root .pl-10{padding-left: 2.5rem}#lumi-widget-root .pr-1{padding-right: 0.25rem}#lumi-widget-root .pr-2{padding-right: 0.5rem}#lumi-widget-root .pr-4{padding-right: 1rem}#lumi-widget-root .pt-1{padding-top: 0.25rem}#lumi-widget-root .pt-2{padding-top: 0.5rem}#lumi-widget-root .pt-2\\.5{padding-top: 0.625rem}#lumi-widget-root .text-left{text-align: left}#lumi-widget-root .text-center{text-align: center}#lumi-widget-root .text-right{text-align: right}#lumi-widget-root .text-\\[10px\\]{font-size: 10px}#lumi-widget-root .text-\\[11px\\]{font-size: 11px}#lumi-widget-root .text-\\[9px\\]{font-size: 9px}#lumi-widget-root .text-base{font-size: 1rem;line-height: 1.5rem}#lumi-widget-root .text-sm{font-size: 0.875rem;line-height: 1.25rem}#lumi-widget-root .text-xs{font-size: 0.75rem;line-height: 1rem}#lumi-widget-root .font-bold{font-weight: 700}#lumi-widget-root .font-medium{font-weight: 500}#lumi-widget-root .font-normal{font-weight: 400}#lumi-widget-root .font-semibold{font-weight: 600}#lumi-widget-root .uppercase{text-transform: uppercase}#lumi-widget-root .leading-relaxed{line-height: 1.625}#lumi-widget-root .leading-snug{line-height: 1.375}#lumi-widget-root .leading-tight{line-height: 1.25}#lumi-widget-root .tracking-tight{letter-spacing: -0.025em}#lumi-widget-root .tracking-wider{letter-spacing: 0.05em}#lumi-widget-root .tracking-widest{letter-spacing: 0.1em}#lumi-widget-root .text-blue-200{--tw-text-opacity: 1;color: rgb(191 219 254 / var(--tw-text-opacity,1))}#lumi-widget-root .text-blue-700{--tw-text-opacity: 1;color: rgb(29 78 216 / var(--tw-text-opacity,1))}#lumi-widget-root .text-blue-900{--tw-text-opacity: 1;color: rgb(30 58 138 / var(--tw-text-opacity,1))}#lumi-widget-root .text-red-500{--tw-text-opacity: 1;color: rgb(239 68 68 / var(--tw-text-opacity,1))}#lumi-widget-root .text-rose-600{--tw-text-opacity: 1;color: rgb(225 29 72 / var(--tw-text-opacity,1))}#lumi-widget-root .text-slate-300{--tw-text-opacity: 1;color: rgb(203 213 225 / var(--tw-text-opacity,1))}#lumi-widget-root .text-slate-400{--tw-text-opacity: 1;color: rgb(148 163 184 / var(--tw-text-opacity,1))}#lumi-widget-root .text-slate-500{--tw-text-opacity: 1;color: rgb(100 116 139 / var(--tw-text-opacity,1))}#lumi-widget-root .text-slate-600{--tw-text-opacity: 1;color: rgb(71 85 105 / var(--tw-text-opacity,1))}#lumi-widget-root .text-slate-700{--tw-text-opacity: 1;color: rgb(51 65 85 / var(--tw-text-opacity,1))}#lumi-widget-root .text-slate-800{--tw-text-opacity: 1;color: rgb(30 41 59 / var(--tw-text-opacity,1))}#lumi-widget-root .text-white{--tw-text-opacity: 1;color: rgb(255 255 255 / var(--tw-text-opacity,1))}#lumi-widget-root .placeholder-slate-400::placeholder{--tw-placeholder-opacity: 1;color: rgb(148 163 184 / var(--tw-placeholder-opacity,1))}#lumi-widget-root .shadow-2xl{--tw-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored: 0 25px 50px -12px var(--tw-shadow-color);box-shadow: var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}#lumi-widget-root .shadow-md{--tw-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1),0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored: 0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color);box-shadow: var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}#lumi-widget-root .shadow-xl{--tw-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1),0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored: 0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color);box-shadow: var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}#lumi-widget-root .ring-1{--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow: var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}#lumi-widget-root .ring-2{--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow: var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}#lumi-widget-root .ring-4{--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow: var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}#lumi-widget-root .ring-blue-400\\/40{--tw-ring-color: rgb(96 165 250 / 0.4)}#lumi-widget-root .ring-blue-900\\/10{--tw-ring-color: rgb(30 58 138 / 0.1)}#lumi-widget-root .ring-blue-900\\/20{--tw-ring-color: rgb(30 58 138 / 0.2)}#lumi-widget-root .ring-slate-200{--tw-ring-opacity: 1;--tw-ring-color: rgb(226 232 240 / var(--tw-ring-opacity,1))}#lumi-widget-root .filter{filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}#lumi-widget-root .transition{transition-property: color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-timing-function: cubic-bezier(0.4,0,0.2,1);transition-duration: 150ms}#lumi-widget-root .transition-all{transition-property: all;transition-timing-function: cubic-bezier(0.4,0,0.2,1);transition-duration: 150ms}#lumi-widget-root .transition-colors{transition-property: color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function: cubic-bezier(0.4,0,0.2,1);transition-duration: 150ms}#lumi-widget-root .transition-transform{transition-property: transform;transition-timing-function: cubic-bezier(0.4,0,0.2,1);transition-duration: 150ms}#lumi-widget-root .duration-300{transition-duration: 300ms}#lumi-widget-root .focus-within\\:border-blue-900:focus-within{--tw-border-opacity: 1;border-color: rgb(30 58 138 / var(--tw-border-opacity,1))}#lumi-widget-root .focus-within\\:bg-white:focus-within{--tw-bg-opacity: 1;background-color: rgb(255 255 255 / var(--tw-bg-opacity,1))}#lumi-widget-root .focus-within\\:ring-2:focus-within{--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow: var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}#lumi-widget-root .focus-within\\:ring-blue-900\\/10:focus-within{--tw-ring-color: rgb(30 58 138 / 0.1)}#lumi-widget-root .hover\\:scale-105:hover{--tw-scale-x: 1.05;--tw-scale-y: 1.05;transform: translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}#lumi-widget-root .hover\\:border-blue-300:hover{--tw-border-opacity: 1;border-color: rgb(147 197 253 / var(--tw-border-opacity,1))}#lumi-widget-root .hover\\:bg-blue-100:hover{--tw-bg-opacity: 1;background-color: rgb(219 234 254 / var(--tw-bg-opacity,1))}#lumi-widget-root .hover\\:bg-blue-100\\/80:hover{background-color: rgb(219 234 254 / 0.8)}#lumi-widget-root .hover\\:bg-blue-50:hover{--tw-bg-opacity: 1;background-color: rgb(239 246 255 / var(--tw-bg-opacity,1))}#lumi-widget-root .hover\\:bg-blue-800:hover{--tw-bg-opacity: 1;background-color: rgb(30 64 175 / var(--tw-bg-opacity,1))}#lumi-widget-root .hover\\:bg-blue-800\\/80:hover{background-color: rgb(30 64 175 / 0.8)}#lumi-widget-root .hover\\:bg-slate-100:hover{--tw-bg-opacity: 1;background-color: rgb(241 245 249 / var(--tw-bg-opacity,1))}#lumi-widget-root .hover\\:bg-slate-800:hover{--tw-bg-opacity: 1;background-color: rgb(30 41 59 / var(--tw-bg-opacity,1))}#lumi-widget-root .hover\\:text-blue-900:hover{--tw-text-opacity: 1;color: rgb(30 58 138 / var(--tw-text-opacity,1))}#lumi-widget-root .hover\\:text-slate-900:hover{--tw-text-opacity: 1;color: rgb(15 23 42 / var(--tw-text-opacity,1))}#lumi-widget-root .hover\\:text-white:hover{--tw-text-opacity: 1;color: rgb(255 255 255 / var(--tw-text-opacity,1))}#lumi-widget-root .hover\\:shadow-sm:hover{--tw-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color);box-shadow: var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}#lumi-widget-root .focus\\:border-blue-900:focus{--tw-border-opacity: 1;border-color: rgb(30 58 138 / var(--tw-border-opacity,1))}#lumi-widget-root .focus\\:outline-none:focus{outline: 2px solid transparent;outline-offset: 2px}#lumi-widget-root .focus\\:ring-2:focus{--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow: var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}#lumi-widget-root .focus\\:ring-blue-900\\/10:focus{--tw-ring-color: rgb(30 58 138 / 0.1)}#lumi-widget-root .active\\:scale-95:active{--tw-scale-x: .95;--tw-scale-y: .95;transform: translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}#lumi-widget-root :is(.group:hover .group-hover\\:translate-x-0\\.5){--tw-translate-x: 0.125rem;transform: translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}#lumi-widget-root :is(.group:hover .group-hover\\:text-blue-900){--tw-text-opacity: 1;color: rgb(30 58 138 / var(--tw-text-opacity,1))}@media (min-width: 640px){#lumi-widget-root .sm\\:flex{display: flex}#lumi-widget-root .sm\\:h-11{height: 2.75rem}#lumi-widget-root .sm\\:w-11{width: 2.75rem}#lumi-widget-root .sm\\:w-16{width: 4rem}#lumi-widget-root .sm\\:w-\\[480px\\]{width: 480px}#lumi-widget-root .sm\\:max-w-\\[78\\%\\]{max-width: 78%}#lumi-widget-root .sm\\:grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}#lumi-widget-root .sm\\:flex-row{flex-direction: row}#lumi-widget-root .sm\\:items-center{align-items: center}#lumi-widget-root .sm\\:gap-2\\.5{gap: 0.625rem}#lumi-widget-root .sm\\:self-center{align-self: center}#lumi-widget-root .sm\\:p-4{padding: 1rem}#lumi-widget-root .sm\\:p-5{padding: 1.25rem}#lumi-widget-root .sm\\:p-6{padding: 1.5rem}#lumi-widget-root .sm\\:px-5{padding-left: 1.25rem;padding-right: 1.25rem}#lumi-widget-root .sm\\:py-4{padding-top: 1rem;padding-bottom: 1rem}#lumi-widget-root .sm\\:text-\\[11px\\]{font-size: 11px}#lumi-widget-root .sm\\:text-\\[13\\.5px\\]{font-size: 13.5px}#lumi-widget-root .sm\\:text-\\[13px\\]{font-size: 13px}#lumi-widget-root .sm\\:text-base{font-size: 1rem;line-height: 1.5rem}#lumi-widget-root .sm\\:text-lg{font-size: 1.125rem;line-height: 1.75rem}#lumi-widget-root .sm\\:text-sm{font-size: 0.875rem;line-height: 1.25rem}#lumi-widget-root .sm\\:text-xs{font-size: 0.75rem;line-height: 1rem}}@media (min-width: 768px){#lumi-widget-root .md\\:w-\\[680px\\]{width: 680px}}@media (min-width: 1024px){#lumi-widget-root .lg\\:w-\\[740px\\]{width: 740px}}"/*LUMI-TW-END*/;
+    document.head.appendChild(twStyle);
   }
 
   if (!document.getElementById('lumi-google-fonts')) {
@@ -130,7 +130,7 @@
       <circle cx="50" cy="17" r="1.2" fill="#F59E0B" />
       <circle cx="59" cy="25" r="1" fill="#F59E0B" />
     `;
- 
+
     const moods = {
       happy: `
         <ellipse cx="40" cy="51" rx="3.5" ry="4" fill="#0B192C" />
@@ -195,9 +195,9 @@
         <text x="80" y="22" font-family="Arial" font-size="11" font-weight="bold" fill="#FBBF24">!</text>
       `
     };
- 
+
     const face = moods[mood] || moods.happy;
- 
+
     return `
     <svg width="${size}" height="${size}" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-xs">
       ${base}
@@ -396,7 +396,7 @@
     </button>
 
     <!-- Floating Trigger Bubble Button -->
-    <button 
+    <button
       id="lumi-floating-trigger"
       class="p-3.5 rounded-full bg-blue-900 hover:bg-blue-800 text-white shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300 ring-4 ring-blue-900/20 border-2 border-white flex items-center gap-3 cursor-pointer select-none"
       title="ถามน้องลูมิ (Lumi Library AI)"
@@ -412,20 +412,20 @@
     </button>
 
     <!-- Main Widget Window (Balanced Proportion) -->
-    <div 
+    <div
       id="lumi-main-window"
       class="hidden w-[94vw] sm:w-[480px] md:w-[680px] lg:w-[740px] h-[86vh] max-h-[740px] bg-white text-slate-800 shadow-2xl border border-slate-200 ring-4 ring-blue-900/10 rounded-3xl overflow-hidden flex flex-row transition-all duration-300 select-text"
     >
       <!-- 1. LEFT ICON SIDEBAR (Symmetrical, Single Purpose: Navigation & Actions) -->
       <aside class="w-14 sm:w-16 bg-slate-900 border-r border-slate-800 flex flex-col items-center py-4 justify-between select-none z-20 flex-shrink-0">
         <div class="flex flex-col items-center gap-3 w-full">
-        
+
 
           <div class="w-7 h-px bg-slate-800 my-1"></div>
 
           <!-- Navigation Icons Stack (Clean, equal dimensions) -->
           <!-- 1. Chat Tab -->
-          <button 
+          <button
             id="lumi-tab-chat-btn"
             class="w-10 h-10 rounded-xl flex items-center justify-center bg-blue-900 text-white shadow-md ring-2 ring-blue-400/40 cursor-pointer transition-all"
             title="กล่องแชท / Chat"
@@ -434,7 +434,7 @@
           </button>
 
           <!-- 2. FAQs Drawer Toggle -->
-          <button 
+          <button
             id="lumi-tab-faq-btn"
             class="relative w-10 h-10 rounded-xl flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition-all cursor-pointer"
             title="คำถามที่พบบ่อย (FAQs)"
@@ -444,7 +444,7 @@
           </button>
 
           <!-- 3. Resources Tab -->
-          <button 
+          <button
             id="lumi-tab-resources-btn"
             class="w-10 h-10 rounded-xl flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition-all cursor-pointer"
             title="ทรัพยากรห้องสมุด / Resources"
@@ -453,7 +453,7 @@
           </button>
 
           <!-- 4. Ask a Librarian Tab -->
-          <button 
+          <button
             id="lumi-tab-librarian-btn"
             class="w-10 h-10 rounded-xl flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition-all cursor-pointer"
             title="ติดต่อบรรณารักษ์ / Ask a Librarian"
@@ -462,7 +462,7 @@
           </button>
 
           <!-- 5. Guide & Rules Tab -->
-          <button 
+          <button
             id="lumi-tab-guide-btn"
             class="w-10 h-10 rounded-xl flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition-all cursor-pointer"
             title="ระเบียบและเวลาทำการ / Guide"
@@ -472,7 +472,7 @@
         </div>
 
         <!-- Reset / Clear Button (Bottom aligned) -->
-        <button 
+        <button
           id="lumi-reset-btn"
           class="w-10 h-10 rounded-xl flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
           title="ล้างบทสนทนา / Clear Chat"
@@ -625,14 +625,14 @@
           <div class="p-3 sm:p-4 bg-white border-t border-slate-100 flex flex-col gap-1.5 flex-shrink-0">
             <div class="max-w-2xl mx-auto w-full">
               <form id="lumi-input-form" class="flex items-center gap-2 bg-slate-100/90 rounded-2xl px-3.5 py-1.5 border border-slate-200 focus-within:border-blue-900 focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-900/10 transition-all">
-                <input 
-                  type="text" 
+                <input
+                  type="text"
                   id="lumi-chat-input"
                   placeholder="พิมพ์ข้อความเพื่อสอบถามน้องลูมิ..."
                   class="flex-1 bg-transparent text-xs sm:text-sm text-slate-800 placeholder-slate-400 py-1.5 focus:outline-none"
                   autocomplete="off"
                 />
-            <button 
+            <button
                 type="submit"
                 class="w-9 h-9 rounded-xl bg-blue-900 hover:bg-blue-800 text-white shadow-xs transition-all flex items-center justify-center cursor-pointer shrink-0"
                 title="ส่งข้อความ / Send"
@@ -671,8 +671,8 @@
             <!-- Search Bar -->
             <div class="relative">
               <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-              <input 
-                type="text" 
+              <input
+                type="text"
                 id="lumi-faq-search-input"
                 placeholder="ค้นหาคำถาม เช่น ยืมหนังสือ, จองห้องประชุม, วิทยานิพนธ์, ฐานข้อมูล..."
                 class="w-full pl-10 pr-4 py-2.5 bg-white text-xs sm:text-sm text-slate-800 placeholder-slate-400 rounded-2xl border border-slate-200 focus:outline-none focus:border-blue-900 focus:ring-2 focus:ring-blue-900/10 shadow-2xs"
@@ -980,12 +980,12 @@
     `;
   }
 
-  
+
   function setLanguage(lang) {
     currentLang = lang;
     const isTh = currentLang === 'th';
 
-  
+
     const segEn = document.getElementById('lumi-seg-en');
     const segTh = document.getElementById('lumi-seg-th');
     if (isTh) {
@@ -999,7 +999,7 @@
     document.getElementById('lumi-header-title').innerText = isTh ? 'Lumi (ลูมิ)' : 'Lumi Library AI';
     document.getElementById('lumi-header-status').innerText = isTh ? 'ห้องสมุดวิทยาลัยเซนต์หลุยส์ • Saint Louis College' : 'Saint Louis College Library • Central Portal';
 
-    document.getElementById('lumi-hero-title').innerText = isTh 
+    document.getElementById('lumi-hero-title').innerText = isTh
       ? 'สวัสดีครับ! น้องลูมิ ผู้ช่วย AI ห้องสมุดวิทยาลัยเซนต์หลุยส์'
       : 'Hello! I am Lumi, Saint Louis College Library AI Assistant';
     document.getElementById('lumi-hero-sub').innerText = isTh
@@ -1008,7 +1008,7 @@
 
     document.getElementById('lumi-quick-label').innerText = isTh ? '⚡ บริการยอดนิยม (Quick Access)' : '⚡ Quick Access';
     document.getElementById('lumi-view-all-label').innerText = isTh ? 'ดูคำถามที่พบบ่อยทั้งหมด' : 'View All FAQs';
-    
+
     const faqViewTitle = document.getElementById('lumi-faq-view-title');
     if (faqViewTitle) {
       faqViewTitle.firstElementChild.innerText = isTh ? 'คำถามที่พบบ่อย (FAQs)' : 'Frequently Asked Questions';
@@ -1051,16 +1051,16 @@
     if (currentView === 'guide') renderGuideContent();
   }
 
-  
+
   function renderFaqList() {
     const search = (faqSearchInput ? faqSearchInput.value : '').toLowerCase().trim();
     const isTh = currentLang === 'th';
 
     if (!faqCategoriesContainer || !faqItemsList) return;
 
-    
+
     faqCategoriesContainer.innerHTML = FAQ_CATEGORIES.map(cat => `
-      <button 
+      <button
         onclick="window.LumiWidget.setFaqCategory('${cat.id}')"
         class="px-3 py-1.5 rounded-full whitespace-nowrap transition-all cursor-pointer ${
           selectedFaqCategory === cat.id
@@ -1072,14 +1072,14 @@
       </button>
     `).join('');
 
-    
+
     const filtered = FAQS.filter(f => {
       const qText = isTh ? f.qTh : f.qEn;
       const catText = isTh ? f.catTh : f.catEn;
       const aText = isTh ? f.aTh : f.aEn;
 
-      const matchesSearch = !search || 
-        qText.toLowerCase().includes(search) || 
+      const matchesSearch = !search ||
+        qText.toLowerCase().includes(search) ||
         catText.toLowerCase().includes(search) ||
         aText.toLowerCase().includes(search);
 
@@ -1099,13 +1099,13 @@
       return matchesSearch && matchesCat;
     });
 
-    
+
     const badge = document.getElementById('lumi-faq-count-badge');
     if (badge) {
       badge.innerText = `${filtered.length} ${isTh ? 'คำถาม' : 'items'}`;
     }
 
-    
+
     if (filtered.length === 0) {
       faqItemsList.innerHTML = `
         <div class="text-center py-12 bg-white rounded-2xl border border-slate-200 p-6 space-y-2">
@@ -1120,7 +1120,7 @@
       return;
     }
 
-    
+
     faqItemsList.innerHTML = filtered.map(f => `
       <div class="p-4 bg-white rounded-2xl border border-slate-200/90 shadow-2xs hover:border-blue-300 hover:shadow-xs transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 group">
         <div class="space-y-1 flex-1 min-w-0">
@@ -1131,7 +1131,7 @@
             ${isTh ? f.qTh : f.qEn}
           </h4>
         </div>
-        <button 
+        <button
           onclick="window.LumiWidget.askFaq(${f.id})"
           class="self-start sm:self-center px-3.5 py-2 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-xs font-semibold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer flex-shrink-0"
         >
@@ -1142,7 +1142,7 @@
     `).join('');
   }
 
-  
+
   function sendMessage(text) {
     if (!text || !text.trim()) return;
     openWidget();
@@ -1157,7 +1157,7 @@
     }, 550);
   }
 
-  
+
   function askFaqDirectly(faqId) {
     const faq = FAQS.find(f => f.id === faqId);
     if (!faq) return;
@@ -1201,10 +1201,10 @@
 
     const bubble = document.createElement('div');
     bubble.className = 'flex gap-2.5 items-start flex-row lumi-bubble-enter';
-    
+
     let linksHtml = '';
     if (content.links && content.links.length > 0) {
-      linksHtml = '<div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap gap-2">' + 
+      linksHtml = '<div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap gap-2">' +
         content.links.map(l => `
           <a href="${l.url}" target="_blank" rel="noreferrer" class="lumi-link-btn">
             <span>${currentLang === 'th' ? l.titleTh : l.titleEn}</span>
@@ -1242,7 +1242,7 @@
     messagesBox.scrollTop = messagesBox.scrollHeight;
   }
 
-  
+
   function generateBotResponse(query) {
     const q = query.toLowerCase();
     const isTh = currentLang === 'th';
@@ -1394,7 +1394,7 @@
         ]
       };
     }
-    
+
     // 13. บรรณานุกรมและการอ้างอิง (Citation & References)
     if (q.includes('อ้างอิง') || q.includes('การเขียนอ้างอิง') || q.includes('บรรณานุกรม') || q.includes('APA') || q.includes('APA 7th Edition') || q.includes('APA 7th') || q.includes('การอ้างอิง APA') || q.includes('Citation')  || q.includes('References')) {
       return {
@@ -1458,7 +1458,7 @@
           ]
       };
     }
-    
+
     // 18. สมัครสมาชิกรายปี
     if (q.includes('สมัครสมาชิก') || q.includes('สมาชิกรายปี') || q.includes('ศิษย์เก่า')  || q.includes('รายปี') || q.includes('สมัครสมาชิกห้องสมุด') || q.includes('Alumni') || q.includes('บุคคลภายนอก') || q.includes('บุคคลทั่วไป')) {
       return {
@@ -1484,7 +1484,7 @@
     return str.replace(/'/g, "\\'").replace(/"/g, '&quot;');
   }
 
-  
+
   floatingBtn.addEventListener('click', openWidget);
   promptBubble.addEventListener('click', openWidget);
   document.getElementById('lumi-close-btn').addEventListener('click', closeWidget);
@@ -1497,8 +1497,8 @@
   if (faqBackBtn) faqBackBtn.addEventListener('click', () => switchView('chat'));
   const heroFaqsLink = document.getElementById('lumi-hero-faqs-link');
   if (heroFaqsLink) heroFaqsLink.addEventListener('click', () => switchView('faq'));
-  
- 
+
+
   document.getElementById('lumi-seg-th').addEventListener('click', () => setLanguage('th'));
   document.getElementById('lumi-seg-en').addEventListener('click', () => setLanguage('en'));
 
@@ -1521,7 +1521,7 @@
     }
   });
 
-  
+
   window.LumiWidget = {
     open: openWidget,
     close: closeWidget,
@@ -1555,8 +1555,7 @@
     }
   };
 
-  
-  openWidget();
+
   renderFaqList();
 
   console.log('🐑 Lumi Library AI Chat Widget loaded successfully! (SLC Library Edition)');
