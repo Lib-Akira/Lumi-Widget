@@ -1252,11 +1252,15 @@
       };
     }
 
-    // Default Fallback
+    // Unknown questions should be handed off instead of implying Lumi answered them.
     return {
       text: isTh
-        ? "🐑 น้องลูมิ (Lumi) ได้รับข้อความแล้วครับ! คุณสามารถสอบถามเรื่องการยืม-คืน, การจองห้องประชุม, เวลาทำการ, วิทยานิพนธ์ หรือฐานข้อมูลออนไลน์ได้เลยครับ 💙"
-        : "🐑 Lumi received your question! Feel free to ask about borrowing, room booking, opening hours, theses, or online databases anytime. 💙"
+        ? "🐑 ขออภัยครับ Lumi ยังไม่มีข้อมูลเพียงพอที่จะตอบคำถามนี้ จึงไม่อยากเดาคำตอบครับ\nลองถามเรื่องบริการห้องสมุด เช่น การยืม-คืน การจองห้อง เวลาทำการ หรือฐานข้อมูลออนไลน์ หรือสอบถามเจ้าหน้าที่ได้ที่ library@slc.ac.th โทร. 02-675-5304-12 ต่อ 3101 ครับ"
+        : "🐑 Sorry, Lumi doesn't have enough information to answer this question, and I don't want to guess.\nYou can ask about library services such as borrowing, room booking, opening hours, or online databases, or contact library staff at library@slc.ac.th or 02-675-5304-12 ext. 3101.",
+      links: [
+        { titleTh: 'Facebook: SLC Lib', titleEn: 'Facebook: SLC Lib', url: 'https://www.facebook.com/SLCLib' },
+        { titleTh: 'LINE OpenChat', titleEn: 'LINE OpenChat', url: 'https://line.me/ti/g2/rJDHa3r305wqq488K1rnMf-5g6U2tdpdYNF4TA?utm_source=invitation&utm_medium=link_copy&utm_campaign=default' }
+      ]
     };
   }
 
